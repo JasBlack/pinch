@@ -128,4 +128,4 @@ section — 0.75 is usually indistinguishable.
 
 ## License
 
-[MIT](LICENSE)
+[MIT with the Commons Clause](LICENSE): free to use, including on commercial work, but not to be sold or built into a paid product.
