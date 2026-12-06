@@ -1164,7 +1164,7 @@ function shareClip() {
   pendingClip = null;
   document.querySelectorAll('.recLabel').forEach(el => { el.textContent = el.dataset.label; });
   navigator.share({ files: [file] })
-    .then(() => setStatus('clip shared'))
+    .then(() => { setStatus('clip shared'); window.jbAfterExport?.(); })
     .catch(err => setStatus(err.name === 'AbortError' ? 'clip discarded' : `share failed: ${err.name}`));
 }
 function recordClip(seconds = 10) {
@@ -1206,6 +1206,7 @@ function recordClip(seconds = 10) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     setStatus('clip saved to downloads');
+    window.jbAfterExport?.();
   };
   rec.start();
   let left = seconds;
@@ -1442,6 +1443,9 @@ addEventListener('drop', e => {
 });
 
 addEventListener('keydown', e => {
+  // typing in the updates pop-up (or any text box) must not fire shortcuts
+  const t = e.target;
+  if (t instanceof Element && (t.closest('.jb-pop') || t.matches('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file])'))) return;
   if (e.key === 'r' || e.key === 'R') resetWarp();
   if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
   if (e.key === 's' || e.key === 'S') recordClip(10);
