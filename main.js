@@ -1445,7 +1445,7 @@ addEventListener('drop', e => {
 addEventListener('keydown', e => {
   // typing in the updates pop-up (or any text box) must not fire shortcuts
   const t = e.target;
-  if (t instanceof Element && (t.closest('.jb-pop') || t.matches('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file])'))) return;
+  if (t instanceof Element && (t.closest('.jb-menu') || t.matches('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=file])'))) return;
   if (e.key === 'r' || e.key === 'R') resetWarp();
   if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
   if (e.key === 's' || e.key === 'S') recordClip(10);
