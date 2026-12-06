@@ -237,7 +237,10 @@
   /* the hover-only version takes no room in the row, so brand + LEDs + eye keep one line in the 292px panel */
   .brandbox{position:relative}
   .brand-ver{position:absolute;left:100%;margin-left:9px;top:50%;transform:translateY(-50%)}
-  header.panel .status{margin-left:auto}
+  header.panel .status{margin-left:auto;margin-right:10px}
+  /* the eye key: no bottom ledge, a soft drop shadow instead */
+  header.panel .jb-menu-wrap>.jb-eye-btn.jb-eye-btn{box-shadow:0 3px 8px rgba(0,0,0,.45)}
+  header.panel .jb-menu-wrap>.jb-eye-btn.jb-eye-btn:active,header.panel .jb-menu-wrap>.jb-eye-btn.jb-eye-btn[aria-expanded=true]{box-shadow:0 1px 4px rgba(0,0,0,.45),inset 0 1px 3px rgba(0,0,0,.45)}
   header.panel .jb-eye-btn{width:26px;height:26px}
   .jb-menu-wrap{position:relative;display:inline-flex;flex:none}
   .jb-eye-btn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;background:none;border:0;cursor:pointer;color:inherit}
