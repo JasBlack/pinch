@@ -279,7 +279,7 @@
   .jb-pop-note{font-size:9px;letter-spacing:.06em;color:var(--muted,#6f7074);text-transform:none}
   .jb-pop-note.ok{color:#39ff88}.jb-pop-note.err{color:#ff8a8a}
   /* the message after an export */
-  .jb-tag{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:min(360px,calc(100vw - 32px));display:flex;gap:10px;align-items:flex-start;background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-left:3px solid #8b6cff;border-radius:10px;padding:12px 12px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);font:12px/1.5 'Archivo',system-ui,sans-serif;color:var(--text,#e4e4e1);transition:opacity .3s,transform .3s}
+  .jb-tag{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:min(360px,calc(100vw - 32px));display:flex;gap:10px;align-items:flex-start;background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-radius:10px;padding:12px 12px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);font:12px/1.5 'Archivo',system-ui,sans-serif;color:var(--text,#e4e4e1);transition:opacity .3s,transform .3s}.jb-tag::before{content:'';flex:none;width:6px;height:6px;margin-top:6px;border-radius:50%;background:#8b6cff;box-shadow:0 0 6px #8b6cff}
   .jb-tag[hidden]{display:none}
   .jb-tag.out{opacity:0;transform:translateY(8px)}
   .jb-tag b{font-weight:800}
